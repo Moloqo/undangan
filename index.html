@@ -3767,5 +3767,25 @@
       $("qrBackBtn").addEventListener("click", function(){ showView(qrReturnView); });
       $("qrPrintBtn").addEventListener("click", function(){ window.print(); });
     </script>
-  </body>
+  <script>
+/* Clean URL anchors: smooth-scroll without adding # to the address bar. */
+(function(){
+  function clean(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(!a)return;
+    var id=a.getAttribute('href').slice(1);
+    if(!id){e.preventDefault();return}
+    var t=document.getElementById(id);
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});clean()}
+  });
+  window.addEventListener('load',function(){
+    if(location.hash){
+      var t=document.getElementById(location.hash.slice(1));
+      if(t)setTimeout(function(){t.scrollIntoView();clean()},50);
+    }
+  });
+})();
+</script>
+</body>
 </html>
